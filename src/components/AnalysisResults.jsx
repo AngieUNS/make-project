@@ -70,7 +70,7 @@ export default function AnalysisResults({ results }) {
             <AlertCircle className={`w-6 h-6 ${priorityStyles.textColor}`} />
           </div>
           <p className={`text-sm ${priorityStyles.textColor} opacity-75`}>
-            {results.priority === 'Alto'
+            {results.priority === 'Alta'
               ? 'Requiere atención inmediata'
               : results.priority === 'Medio'
                 ? 'Moderadamente importante'

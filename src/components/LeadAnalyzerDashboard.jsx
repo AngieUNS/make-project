@@ -30,32 +30,31 @@ export default function LeadAnalyzerDashboard() {
         throw new Error(`Error: ${response.status}`);
       }
 
+      // Estos son los datos REALES que vienen de Make/Gemini
       const data = await response.json();
 
-      // Simular análisis de IA
+      // Mapeamos lo que devuelve la IA a lo que tu componente AnalysisResults espera
       const analysisData = {
-        priority: data.priority || (Math.random() > 0.5 ? 'Alto' : 'Medio'),
-        category: data.category || ['Desarrollo Web', 'E-commerce', 'App Móvil'][Math.floor(Math.random() * 3)],
-        summary: data.summary || `Análisis completado para ${formData.clientName}. Presupuesto estimado: ${formData.budget}. Se detectaron requisitos clave en el mensaje del cliente.`,
-        estimatedBudget: formData.budget,
-        clientName: formData.clientName,
+        priority: data.priority || 'No definido',
+        category: data.category || 'General',
+        summary: data.summary || 'Sin resumen disponible',
+        estimatedBudget: formData.budget, // Mantenemos el que puso el usuario
+        clientName: formData.clientName,   // Mantenemos el nombre del usuario
       };
 
       setResults(analysisData);
       setShowSuccess(true);
 
-      // Remover animación de éxito después de 3 segundos
       setTimeout(() => {
         setShowSuccess(false);
       }, 3000);
     } catch (err) {
-      setError(err.message || 'Error al enviar el formulario');
+      setError(err.message || 'Error al conectar con la IA');
       console.error('Error:', err);
     } finally {
       setIsLoading(false);
     }
   };
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 py-12 px-4 sm:px-6 lg:px-8">
       {/* Header */}
